@@ -1,10 +1,9 @@
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type !== "open-secret-favorites") return false;
 
-  if (
-    !sender.url ||
-    !sender.url.startsWith("https://www.leboncoin.fr/ad/")
-  ) {
+  const senderUrl = sender.url || sender.tab?.url || "";
+  if (!senderUrl.startsWith("https://www.leboncoin.fr/ad/")) {
+    console.error("LebonCoinPro: rejected favorites-page request", senderUrl);
     sendResponse({ ok: false, error: "Unexpected message sender" });
     return false;
   }

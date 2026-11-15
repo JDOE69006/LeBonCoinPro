@@ -3,7 +3,7 @@
   const no = "info",
     ro = (error, context = {}) => console.error("LebonCoinPro:", context.action || "error", error),
     oo = (message, level = no, data = {}) => console[level]?.("LebonCoinPro:", message, data);  const so = {
-      version: "1.3.6",
+      version: "1.3.7",
       selectors: {
         adContainer: 'li[data-qa-id="ad_item_container"]',
         adLink: 'a[href*="/ad/"]',
@@ -392,6 +392,16 @@
         o
       );
     };
+  const actionButtonStyle =
+    "box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; gap:8px; flex:0 0 auto; min-height:40px; padding:9px 14px; border:1px solid rgba(255,255,255,.32); border-radius:999px; background:linear-gradient(135deg,#7c3aed,#c026d3); box-shadow:0 4px 12px rgba(35,20,60,.18); color:#fff; font:600 14px system-ui,sans-serif; cursor:pointer; transition:transform .15s ease,filter .15s ease;";
+  const actionIcons = {
+    republish:
+      '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    modify:
+      '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m16 5 3 3M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    clone:
+      '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  };
   let extensionSettings = {
       dashboardButtons: !0,
       articleCloneButton: !0,
@@ -530,7 +540,7 @@
         groupRect = group.getBoundingClientRect();
       wrapper.style.cssText = `display:flex; flex:0 0 auto; width:${groupRect.width}px; max-width:100%; margin-top:8px;`;
       wrapper.innerHTML = `
-        <button data-lbc-detail-clone-btn="${t}" type="button" aria-disabled="${!Zo()}" title="${Zo() ? "Créer un brouillon à partir de cette annonce" : "Connectez-vous à votre compte Leboncoin pour cloner cette annonce"}" style="box-sizing:border-box; width:100%; height:${referenceRect.height || 40}px; min-height:${referenceRect.height || 40}px; padding:9px 14px; border:0; border-radius:999px; background:linear-gradient(135deg,#db2777,#9333ea); color:#fff; font:600 13px system-ui,sans-serif; cursor:${Zo() ? "pointer" : "not-allowed"}; opacity:${Zo() ? "1" : ".65"};">📄 Cloner l'annonce</button>
+        <button data-lbc-detail-clone-btn="${t}" type="button" aria-disabled="${!Zo()}" title="${Zo() ? "Créer un brouillon à partir de cette annonce" : "Connectez-vous à votre compte Leboncoin pour cloner cette annonce"}" style="${actionButtonStyle}; width:100%; height:${referenceRect.height || 40}px; min-height:${referenceRect.height || 40}px; cursor:${Zo() ? "pointer" : "not-allowed"}; opacity:${Zo() ? "1" : ".65"};">${actionIcons.clone}<span>Cloner l'annonce</span></button>
       `;
       const n = wrapper.querySelector(so.selectors.articleCloneButton);
       return (
@@ -555,9 +565,9 @@
       e.dataset.lbcDashboardActions = "true";
       e.style.cssText = "display:flex; flex:1 1 100%; flex-wrap:wrap; gap:8px; width:100%;";
       e.innerHTML = `
-        <button data-lbc-republish-btn="${t}" type="button" title="Republier cette annonce" style="flex:0 0 auto; min-height:40px; padding:9px 14px; border:0; border-radius:999px; background:linear-gradient(135deg,#7c3aed,#a855f7); color:#fff; font:600 13px system-ui,sans-serif; cursor:pointer;">✨ Republier</button>
-        <button data-lbc-modify-draft-btn type="button" title="Créer un brouillon à modifier avant republication" style="flex:0 0 auto; min-height:40px; padding:9px 14px; border:0; border-radius:999px; background:linear-gradient(135deg,#a855f7,#d946ef); color:#fff; font:600 13px system-ui,sans-serif; cursor:pointer;">✏️ Modifier avant republication</button>
-        <button data-lbc-clone-btn type="button" title="Créer un brouillon sans supprimer l'annonce originale" style="flex:0 0 auto; min-height:40px; padding:9px 14px; border:0; border-radius:999px; background:linear-gradient(135deg,#db2777,#f472b6); color:#fff; font:600 13px system-ui,sans-serif; cursor:pointer;">📄 Cloner</button>
+        <button data-lbc-republish-btn="${t}" type="button" title="Republier cette annonce" style="${actionButtonStyle}">${actionIcons.republish}<span>Republier</span></button>
+        <button data-lbc-modify-draft-btn type="button" title="Créer un brouillon à modifier avant republication" style="${actionButtonStyle}">${actionIcons.modify}<span>Modifier avant de Republier</span></button>
+        <button data-lbc-clone-btn type="button" title="Créer un brouillon sans supprimer l'annonce originale" style="${actionButtonStyle}">${actionIcons.clone}<span>Cloner</span></button>
       `;
       const n = e.querySelector("[data-lbc-republish-btn]"),
         r = e.querySelector("[data-lbc-modify-draft-btn]"),

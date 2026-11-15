@@ -18,4 +18,7 @@ Consultez [INSTALLATION.md](./INSTALLATION.md) pour savoir comment installer l�
 
 ## Version actuelle
 
-1.3.6
+1.3.7
+
+- Refonte visuelle des boutons d’action : dégradé violet et icônes SVG blanches en trait.
+- Correction de l’ouverture de la page des favoris secrets depuis le bouton **Voir**.
