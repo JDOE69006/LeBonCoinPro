@@ -3,7 +3,7 @@
   const no = "info",
     ro = (error, context = {}) => console.error("LebonCoinPro:", context.action || "error", error),
     oo = (message, level = no, data = {}) => console[level]?.("LebonCoinPro:", message, data);  const so = {
-      version: "1.3.5",
+      version: "1.3.6",
       selectors: {
         adContainer: 'li[data-qa-id="ad_item_container"]',
         adLink: 'a[href*="/ad/"]',

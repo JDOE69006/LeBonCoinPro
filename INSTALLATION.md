@@ -58,7 +58,7 @@ Si `opera://extensions` ne s'ouvre pas, ouvrez le menu Opera, puis **Extensions*
 2. Ouvrez une page Leboncoin ou actualisez celle qui était déjà ouverte.
 3. Cliquez sur l'icône **Extensions** (souvent une pièce de puzzle) près de la barre d'adresse.
 4. Si nécessaire, utilisez l'icône en forme d'épingle à côté de LebonCoinPro pour l'afficher dans la barre du navigateur.
-5. Cliquez sur **LebonCoinPro** pour ouvrir ses préférences. Les deux options sont activées par défaut et peuvent être modifiées à cet endroit.
+5. Cliquez sur **LebonCoinPro** pour ouvrir ses préférences. Les boutons sont activés par défaut et peuvent être désactivés à cet endroit, y compris le bouton flottant des favoris secrets. Depuis une annonce, utilisez **Voir** sur le bouton flottant pour consulter, trier ou supprimer vos favoris secrets ; ils sont conservés dans le stockage local du navigateur.
 
 L'extension est prévue pour les pages de `leboncoin.fr`. Certaines actions, comme cloner une annonce, nécessitent d'être connecté à votre compte et de disposer des droits sur l'annonce.
 

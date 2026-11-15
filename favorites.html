@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes favoris secrets - LebonCoinPro</title>
+  <link rel="stylesheet" href="favorites.css">
+</head>
+<body>
+  <main class="favorites-page">
+    <header class="page-header">
+      <h1>Mes favoris secrets</h1>
+      <p>Enregistrés uniquement dans le stockage local de votre navigateur.</p>
+    </header>
+    <section aria-live="polite" aria-label="Liste des favoris secrets">
+      <div class="list-heading">
+        <h2 id="favorites-heading">Annonces enregistrées (0)</h2>
+        <label class="sort-control" for="favorite-sort">
+          <span>Trier</span>
+          <select id="favorite-sort">
+            <option value="date-desc" selected>Date — plus récent</option>
+            <option value="date-asc">Date — plus ancien</option>
+            <option value="title-asc">Titre — A à Z</option>
+            <option value="title-desc">Titre — Z à A</option>
+          </select>
+        </label>
+      </div>
+      <p id="favorites-page-status" class="page-status">Chargement des favoris…</p>
+      <div id="favorites-list" class="favorites-list"></div>
+    </section>
+  </main>
+  <script src="favorites.js"></script>
+</body>
+</html>
