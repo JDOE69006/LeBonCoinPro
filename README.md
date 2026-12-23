@@ -1,6 +1,6 @@
 # LebonCoinPro
 
-LebonCoinPro est une extension de navigateur qui permet de gérer les annonces Leboncoin depuis le tableau de bord et les pages d’annonce.
+LebonCoinPro est une extension de navigateur qui permet de gérer les annonces Leboncoin depuis le tableau de bord et les pages d’annonce. Cette extension ne demande pas vos identifiants Leboncoin et ne les stockent pas. Il nécessite que vous soyez déjà connecté au site, sur le navigateur ou l'extension est installée.
 
 ## Fonctionnalités
 
