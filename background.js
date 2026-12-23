@@ -1,8 +1,17 @@
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type !== "open-secret-favorites") return false;
 
-  const senderUrl = sender.url || sender.tab?.url || "";
-  if (!senderUrl.startsWith("https://www.leboncoin.fr/ad/")) {
+  const senderUrl = sender.tab?.url || sender.url || "";
+  let isLeboncoinUrl = false;
+  try {
+    const url = new URL(senderUrl);
+    isLeboncoinUrl =
+      url.protocol === "https:" &&
+      url.hostname === "www.leboncoin.fr";
+  } catch (error) {
+    console.error("LebonCoinPro: invalid favorites-page sender URL", error);
+  }
+  if (!isLeboncoinUrl) {
     console.error("LebonCoinPro: rejected favorites-page request", senderUrl);
     sendResponse({ ok: false, error: "Unexpected message sender" });
     return false;

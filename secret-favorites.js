@@ -5,8 +5,12 @@
   let injectionTimer = 0;
   let favoritesButtonEnabled = false;
 
-  const isAdPage = () =>
+  const isLeboncoinPage = () =>
     window.location.protocol === "https:" &&
+    window.location.hostname === "www.leboncoin.fr";
+
+  const isAdPage = () =>
+    isLeboncoinPage() &&
     window.location.hostname === "www.leboncoin.fr" &&
     window.location.pathname.startsWith("/ad/");
 
@@ -117,6 +121,83 @@
     });
   };
 
+  const createViewButton = () => {
+    const viewButton = document.createElement("button");
+    viewButton.type = "button";
+    viewButton.title = "Ouvrir la page de vos favoris secrets";
+    viewButton.textContent = "Voir";
+    viewButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      viewButton.disabled = true;
+      chrome.runtime.sendMessage(
+        { type: "open-secret-favorites" },
+        (response) => {
+          if (chrome.runtime.lastError || !response?.ok) {
+            console.error(
+              "LebonCoinPro: unable to open secret favorites",
+              chrome.runtime.lastError || response?.error,
+            );
+            viewButton.title = "Impossible d’ouvrir les favoris secrets.";
+          }
+          viewButton.disabled = false;
+        },
+      );
+    });
+    viewButton.style.cssText = [
+      "box-sizing:border-box",
+      "display:inline-flex",
+      "align-items:center",
+      "justify-content:center",
+      "min-height:42px",
+      "padding:0 14px",
+      "border-radius:0 999px 999px 0",
+      "border:0",
+      "background:transparent",
+      "color:inherit",
+      "font:inherit",
+      "cursor:pointer",
+    ].join(";");
+    return viewButton;
+  };
+
+  const createViewOnlyButton = () => {
+    const wrapper = document.createElement("div");
+    wrapper.dataset.lbcSecretFavorite = "true";
+    wrapper.dataset.storageKey = "";
+    wrapper.style.cssText = [
+      "box-sizing:border-box",
+      "position:fixed",
+      "right:20px",
+      "bottom:20px",
+      "z-index:2147483647",
+      "display:flex",
+      "align-items:center",
+      "justify-content:center",
+      "max-width:calc(100vw - 32px)",
+      "padding:2px",
+      "border:1px solid rgba(255,255,255,.35)",
+      "border-radius:999px",
+      "background:linear-gradient(135deg,#7c3aed,#c026d3)",
+      "box-shadow:0 8px 24px rgba(35,20,60,.3)",
+      "color:#fff",
+      "font:600 14px system-ui,sans-serif",
+      "white-space:nowrap",
+      "transition:transform .15s ease,filter .15s ease",
+    ].join(";");
+    const viewButton = createViewButton();
+    viewButton.style.borderRadius = "999px";
+    wrapper.append(viewButton);
+    wrapper.addEventListener("mouseenter", () => {
+      wrapper.style.filter = "brightness(1.1)";
+      wrapper.style.transform = "translateY(-2px)";
+    });
+    wrapper.addEventListener("mouseleave", () => {
+      wrapper.style.filter = "";
+      wrapper.style.transform = "";
+    });
+    return wrapper;
+  };
+
   const createButton = ({ storageKey, favorite }) => {
     const wrapper = document.createElement("div");
     wrapper.dataset.lbcSecretFavorite = "true";
@@ -169,41 +250,7 @@
     divider.style.cssText =
       "width:1px;height:22px;flex:0 0 1px;background:rgba(255,255,255,.42);";
 
-    const viewButton = document.createElement("button");
-    viewButton.type = "button";
-    viewButton.title = "Ouvrir la page de vos favoris secrets";
-    viewButton.textContent = "Voir";
-    viewButton.addEventListener("click", (event) => {
-      event.stopPropagation();
-      viewButton.disabled = true;
-      chrome.runtime.sendMessage(
-        { type: "open-secret-favorites" },
-        (response) => {
-          if (chrome.runtime.lastError || !response?.ok) {
-            console.error(
-              "LebonCoinPro: unable to open secret favorites",
-              chrome.runtime.lastError || response?.error,
-            );
-            viewButton.title = "Impossible d’ouvrir les favoris secrets.";
-          }
-          viewButton.disabled = false;
-        },
-      );
-    });
-    viewButton.style.cssText = [
-      "box-sizing:border-box",
-      "display:inline-flex",
-      "align-items:center",
-      "justify-content:center",
-      "min-height:42px",
-      "padding:0 14px",
-      "border-radius:0 999px 999px 0",
-      "border:0",
-      "background:transparent",
-      "color:inherit",
-      "font:inherit",
-      "cursor:pointer",
-    ].join(";");
+    const viewButton = createViewButton();
 
     wrapper.addEventListener("mouseenter", () => {
       wrapper.style.filter = "brightness(1.1)";
@@ -262,8 +309,19 @@
   };
 
   const injectButton = () => {
-    if (!favoritesButtonEnabled || !isAdPage()) {
+    if (!favoritesButtonEnabled || !isLeboncoinPage()) {
       document.querySelector("[data-lbc-secret-favorite]")?.remove();
+      return;
+    }
+
+    if (!isAdPage()) {
+      const existing = document.querySelector("[data-lbc-secret-favorite]");
+      if (existing && existing.dataset.storageKey !== "") existing.remove();
+      const wrapper =
+        existing?.dataset.storageKey === ""
+          ? existing
+          : createViewOnlyButton();
+      if (wrapper.parentElement !== document.body) document.body.append(wrapper);
       return;
     }
 

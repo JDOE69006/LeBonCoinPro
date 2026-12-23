@@ -3,7 +3,7 @@
   const no = "info",
     ro = (error, context = {}) => console.error("LebonCoinPro:", context.action || "error", error),
     oo = (message, level = no, data = {}) => console[level]?.("LebonCoinPro:", message, data);  const so = {
-      version: "1.3.7",
+      version: "1.3.9",
       selectors: {
         adContainer: 'li[data-qa-id="ad_item_container"]',
         adLink: 'a[href*="/ad/"]',
@@ -18,6 +18,7 @@
         pageReload: 3e3,
         notificationFade: 6e3,
         notificationError: 1e4,
+        notificationManualAction: 6e4,
         beforeSubmit: 1e3,
         fadeOut: 300,
         retryAttempts: [1e3, 2e3, 3e3, 5e3],
@@ -180,6 +181,14 @@
           borderColor: "#f59e0b",
           color: "#fef3c7",
           content: io(t),
+        });
+      },
+      deletionWarning(t, e) {
+        return this.create({
+          id: "lbc-delete-warning",
+          borderColor: "#f59e0b",
+          color: "#fef3c7",
+          content: `\n        <div style="font-weight: 600; margin-bottom: 6px;">Suppression de l’ancienne annonce échouée</div>\n        <div style="font-size: 12px; color: #a1a1aa;">\n          La nouvelle annonce #${io(String(e))} a été créée, mais l’ancienne (#${io(String(t))}) est peut-être toujours en ligne. Supprimez-la manuellement depuis <a href="https://www.leboncoin.fr/compte/part/mes-annonces" target="_blank" rel="noopener noreferrer" style="color: #ff8a4a; text-decoration: underline;">Mes annonces</a>.\n        </div>\n      `,
         });
       },
     },
@@ -480,7 +489,20 @@
         i = await bo(o);
       s.remove();
       const a = lo.show(lo.deleting());
-      (await _o(t), a.remove());
+      try {
+        await _o(t);
+      } catch (e) {
+        a.remove();
+        ro(e, { action: "deleteOldAdAfterRepublish", oldAdId: t, newAdId: i });
+        const n = lo.show(lo.deletionWarning(t, i));
+        setTimeout(() => n.remove(), so.delays.notificationManualAction);
+        oo("New ad created, but deleting the old ad failed", "warn", {
+          oldAdId: t,
+          newAdId: i,
+        });
+        return !0;
+      }
+      a.remove();
       const c = lo.show(lo.success(i));
       return (
         lo.fadeOut(c, so.delays.notificationFade),
